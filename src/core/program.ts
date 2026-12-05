@@ -8,6 +8,7 @@ import {
     getOverrideResolveModuleLiterals,
 } from "qingkuai-language-service/adapters";
 import { ADAPTER_PATH } from "./adapters";
+import { QK_EXTENSION } from "../constants";
 import { getQingkuaiFileInfo } from "./qingkuai";
 import { getQingkuaiConfig } from "../configs/qingkuai";
 import { createLogger } from "qingkuai-language-service";
@@ -32,7 +33,7 @@ export function createTypescriptProgram(
         allowNonTsExtensions: true,
     });
     const inputFilesArr = Array.from(inputFiles);
-    const qingkuaiFiles = new Set(inputFilesArr.filter(f => f.endsWith(".qk")));
+    const qingkuaiFiles = new Set(inputFilesArr.filter(f => f.endsWith(QK_EXTENSION)));
 
     const originalResolveModuleNameLiterals: ResolveModuleNameLiteralsFunc = (
         moduleLiterals,
@@ -61,7 +62,7 @@ export function createTypescriptProgram(
     const host: ts.CompilerHost = {
         ...defaultHost,
         getSourceFile(fileName, languageVersion, onError, shouldCreateNewSourceFile) {
-            if (fileName.endsWith(".qk")) {
+            if (fileName.endsWith(QK_EXTENSION)) {
                 const fileInfo = getQingkuaiFileInfo(program, fileName);
                 const scriptKind = fileInfo.isTS ? ts.ScriptKind.TS : ts.ScriptKind.JS;
                 return ts.createSourceFile(
@@ -90,7 +91,7 @@ export function createTypescriptProgram(
     });
 
     for (const sourceFile of program.getSourceFiles()) {
-        if (!sourceFile.isDeclarationFile && sourceFile.fileName.endsWith(".qk")) {
+        if (!sourceFile.isDeclarationFile && sourceFile.fileName.endsWith(QK_EXTENSION)) {
             qingkuaiFiles.add(sourceFile.fileName);
         }
     }

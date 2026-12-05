@@ -6,10 +6,10 @@ import nodePath from "node:path";
 
 import { cliOptions } from "../state";
 import { getInputFiles } from "../runtime";
-import { CWD, ExitCode } from "../constants";
 import { isQingkuaiFileName } from "../utils/assert";
 import { createTypescriptProgram } from "../core/program";
 import { createDiagnosticCollector } from "../diagnostic";
+import { CWD, ExitCode, QK_EXTENSION } from "../constants";
 import { CheckNoProcessableFiles } from "../messages/error";
 import { getFileExtension, writeFileSync } from "../utils/file";
 import { resolveTypescriptConfig } from "../configs/typescript";
@@ -24,7 +24,7 @@ export class BuildTypesCommand implements Command {
 
         const inputFiles = getInputFiles(path => {
             switch (getFileExtension(path)) {
-                case ".qk":
+                case QK_EXTENSION:
                 case ".ts":
                 case ".mts":
                 case ".cts":

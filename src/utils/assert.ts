@@ -1,3 +1,5 @@
+import { QK_EXTENSION } from "../constants";
+
 export function isString(value: any) {
     return typeof value === "string";
 }
@@ -11,7 +13,7 @@ export function isUndefined(value: any) {
 }
 
 export function isQingkuaiFileName(path: string) {
-    return path.endsWith(".qk");
+    return path.endsWith(QK_EXTENSION);
 }
 
 export function isNull(value: any): value is null {

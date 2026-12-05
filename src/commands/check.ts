@@ -4,11 +4,11 @@ import type { Command } from "#type-declarations";
 import ts from "typescript";
 
 import { cliOptions } from "../state";
-import { ExitCode } from "../constants";
 import { getInputFiles } from "../runtime";
 import { readFileSync } from "../utils/file";
 import { getFileExtension } from "../utils/file";
 import { isQingkuaiFileName } from "../utils/assert";
+import { ExitCode, QK_EXTENSION } from "../constants";
 import { createTypescriptProgram } from "../core/program";
 import { createDiagnosticCollector } from "../diagnostic";
 import { CheckNoProcessableFiles } from "../messages/error";
@@ -22,7 +22,7 @@ export class CheckCommand implements Command {
 
         const inputFiles = getInputFiles(path => {
             switch (getFileExtension(path)) {
-                case ".qk":
+                case QK_EXTENSION:
                 case ".ts":
                 case ".mts":
                 case ".cts":
@@ -67,7 +67,7 @@ export function collectSyntaxDiagnostics(
 ) {
     for (const filePath of inputFiles) {
         const extension = getFileExtension(filePath);
-        if (extension === ".qk") {
+        if (extension === QK_EXTENSION) {
             const result = getQingkuaiIntermidiateCompileResult(filePath);
             for (const { type, value } of result.messages) {
                 diagnosticCollector.pushDiagnostic({

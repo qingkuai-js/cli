@@ -6,10 +6,10 @@ import ts from "typescript";
 import nodeFs from "node:fs";
 import nodePath from "node:path";
 
-import { CWD } from "../constants";
 import { cliOptions } from "../state";
 import { isString } from "../utils/assert";
 import { getDisplayPath } from "../utils/file";
+import { CWD, QK_EXTENSION } from "../constants";
 import { ProjectConfigParseFailed } from "../messages/error";
 import { getTsDiagnosticMsg } from "../diagnostic/typescript";
 import { mapCliToTypescriptOptions } from "../options/typescript";
@@ -47,7 +47,7 @@ export function resolveTypescriptConfig(): ResolvedTypescriptConfig {
                     return ts.sys.readFile(path);
                 },
                 readDirectory(...args) {
-                    args[1] = [...args[1], ".qk"];
+                    args[1] = [...args[1], QK_EXTENSION];
                     return ts.sys.readDirectory(...args);
                 },
                 get useCaseSensitiveFileNames() {

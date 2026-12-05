@@ -5,10 +5,10 @@ import nodePath from "node:path";
 import * as prettierPlugin from "prettier-plugin-qingkuai";
 
 import { cliOptions } from "../state";
-import { ExitCode } from "../constants";
 import { getInputFiles } from "../runtime";
 import { isNull, isString } from "../utils/assert";
 import { FormatWouldFormat } from "../messages/warn";
+import { ExitCode, QK_EXTENSION } from "../constants";
 import { mapCliToPrettierOptions } from "../options/prettier";
 import { format as prettierFormat, resolveConfig } from "prettier";
 import { FormatFailed, FormatNoFilesFound } from "../messages/error";
@@ -18,7 +18,7 @@ export class FormatCommand implements Command {
     async execute(): Promise<ExitCode> {
         const inputFiles = getInputFiles(path => {
             switch (getFileExtension(path)) {
-                case ".qk":
+                case QK_EXTENSION:
                 case ".js":
                 case ".jsx":
                 case ".mjs":
