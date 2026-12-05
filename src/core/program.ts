@@ -32,7 +32,7 @@ export function createTypescriptProgram(
         allowNonTsExtensions: true,
     });
     const inputFilesArr = Array.from(inputFiles);
-    const qingkuaiFiles = inputFilesArr.filter(f => f.endsWith(".qk"));
+    const qingkuaiFiles = new Set(inputFilesArr.filter(f => f.endsWith(".qk")));
 
     const originalResolveModuleNameLiterals: ResolveModuleNameLiteralsFunc = (
         moduleLiterals,
@@ -89,12 +89,19 @@ export function createTypescriptProgram(
         rootNames: inputFilesArr,
     });
 
+    for (const sourceFile of program.getSourceFiles()) {
+        if (!sourceFile.isDeclarationFile && sourceFile.fileName.endsWith(".qk")) {
+            qingkuaiFiles.add(sourceFile.fileName);
+        }
+    }
+
     // 为所有 .qk 文件确认类型（注入 Props/Refs/Slots 类型声明等），更新中间代码缓存
     for (const path of qingkuaiFiles) {
         const fileInfo = getQingkuaiFileInfo(program, path);
         confirmTypesForCompileResult(
             ts,
             logger,
+            ADAPTER_PATH,
             fileInfo,
             newContent => {
                 fileInfo.code = newContent;

@@ -36,6 +36,6 @@ describe("dev", () => {
             headers: { connection: "close" },
         });
         expect(module.status).toBe(200);
-        expect(await module.text()).toContain("createFragmentGetter");
+        expect(await module.text()).toContain("createInheritedFragmentGetter");
     });
 });
