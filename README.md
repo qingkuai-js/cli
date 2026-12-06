@@ -24,15 +24,15 @@ npx qingkuai --help
 
 ## Commands
 
-| Command                      | Description                                                                      |
-| ---------------------------- | -------------------------------------------------------------------------------- |
-| `qingkuai init [name]`       | Scaffold a new Qingkuai application powered by the CLI toolchain                 |
-| `qingkuai check [files...]`  | Perform syntax or type checking on Qingkuai component files and TypeScript files |
-| `qingkuai dev`               | Start the vite dev server with HMR for the current application                   |
-| `qingkuai build`             | Build a Qingkuai application or library into distributable files via vite        |
-| `qingkuai preview`           | Serve the build output directory via vite's preview server                       |
-| `qingkuai build-types [dir]` | Type-check and emit declaration files (`.d.ts`) with full tsconfig fidelity      |
-| `qingkuai format [files...]` | Format Qingkuai component files or other Prettier-supported files                |
+| Command                      | Description                                                               |
+| ---------------------------- | ------------------------------------------------------------------------- |
+| `qingkuai init [name]`       | Scaffold a new Qingkuai application (`--ts` for the TypeScript template)  |
+| `qingkuai dev`               | Start the vite dev server with HMR                                        |
+| `qingkuai build`             | Build a Qingkuai application or library into distributable files          |
+| `qingkuai preview`           | Serve the build output directory via vite's preview server                |
+| `qingkuai check [files...]`  | Perform syntax or type checking (`--types`) on `.qk` and TypeScript files |
+| `qingkuai build-types [dir]` | Type-check and emit declaration files (`.d.ts`)                           |
+| `qingkuai format [files...]` | Format Qingkuai component files or other Prettier-supported files         |
 
 Run `qingkuai <command> --help` for the full list of flags and examples.
 
