@@ -11,7 +11,8 @@ Create a project (this is all `npm create qingkuai` does):
 ```bash
 npm create qingkuai my-app
 cd my-app
-npm install && npm run dev
+npm install
+npm run dev
 ```
 
 Or install the CLI into an existing project:
