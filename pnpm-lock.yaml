@@ -13,10 +13,10 @@ importers:
         version: 3.9.5
       prettier-plugin-qingkuai:
         specifier: 1.0.46
-        version: 1.0.46(prettier@3.9.5)(qingkuai@1.0.105)
+        version: 1.0.46(prettier@3.9.5)(qingkuai@1.0.106)
       qingkuai-language-service:
-        specifier: 1.0.25
-        version: 1.0.25(qingkuai@1.0.105)
+        specifier: 1.0.26
+        version: 1.0.26(qingkuai@1.0.106)
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -25,7 +25,7 @@ importers:
         version: 8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0)
       vite-plugin-qingkuai:
         specifier: 1.0.31
-        version: 1.0.31(qingkuai@1.0.105)(vite@8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0))
+        version: 1.0.31(qingkuai@1.0.106)(vite@8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0))
     devDependencies:
       '@eslint/js':
         specifier: ^10.0.1
@@ -46,8 +46,8 @@ importers:
         specifier: ^16.4.0
         version: 16.4.0
       qingkuai:
-        specifier: ~1.0.105
-        version: 1.0.105
+        specifier: ~1.0.106
+        version: 1.0.106
       rimraf:
         specifier: ^6.1.3
         version: 6.1.3
@@ -1256,13 +1256,13 @@ packages:
     resolution: {integrity: sha512-vYt7UD1U9Wg6138shLtLOvdAu+8DsC/ilFtEVHcH+wydcSpNE20AfSOduf6MkRFahL5FY7X1oU7nKVZFtfq8Fg==}
     engines: {node: '>=6'}
 
-  qingkuai-language-service@1.0.25:
-    resolution: {integrity: sha512-EDnvRSIt+Pl65LDTNuDemFeT/VaHFBQe1AgcAyEW+cTV25O/JXA25LEkyYtn8e14WNO8l7kr62xvVFE2qAz1Lg==}
+  qingkuai-language-service@1.0.26:
+    resolution: {integrity: sha512-H6BeC7J2tOci0Ot6t/IhCxXoNON8RJfi08tgPAjmBsYPcgZBdXkUcVuPsZxN2mPcoUSnK4tX7b1E2IBf0glGOw==}
     peerDependencies:
-      qingkuai: '>=1.0.105'
+      qingkuai: '>=1.0.106'
 
-  qingkuai@1.0.105:
-    resolution: {integrity: sha512-qbnjIv/0GQBNUNUnxAmbi0pg0i3nk6houUDorWfGcF6JWKcEIUUuvcc1I7t+JuH3axbi5ubaU9UgPotaZzA5TQ==}
+  qingkuai@1.0.106:
+    resolution: {integrity: sha512-PyiK7MjzTmXfsKHpLIu7WOJJsZXv0IMG4NpzrrYAHp8YmvOXfcnAoMiNK+bjbQk8ZnHjXEWUqTwp2XTxs6GBIA==}
 
   require-from-string@2.0.2:
     resolution: {integrity: sha512-Xf0nWe6RseziFMu+Ap9biiUbmplq6S9/p+7w7YXP/JBHhrUDDUhwa+vANyubuqfZWTveU//DYVGsDG7RKL/vEw==}
@@ -2573,28 +2573,28 @@ snapshots:
 
   prelude-ls@1.2.1: {}
 
-  prettier-plugin-qingkuai@1.0.46(prettier@3.9.5)(qingkuai@1.0.105):
+  prettier-plugin-qingkuai@1.0.46(prettier@3.9.5)(qingkuai@1.0.106):
     dependencies:
       '@babel/code-frame': 7.29.7
       lines-and-columns: 2.0.4
       prettier: 3.9.5
-      qingkuai: 1.0.105
+      qingkuai: 1.0.106
 
   prettier@3.9.5: {}
 
   punycode@2.3.1: {}
 
-  qingkuai-language-service@1.0.25(qingkuai@1.0.105):
+  qingkuai-language-service@1.0.26(qingkuai@1.0.106):
     dependencies:
       '@vscode/emmet-helper': 2.11.0
-      qingkuai: 1.0.105
+      qingkuai: 1.0.106
       strip-ansi: 7.2.0
       vscode-css-languageservice: 6.3.10
       vscode-languageserver-textdocument: 1.0.15
       vscode-languageserver-types: 3.17.5
       vscode-uri: 3.2.0
 
-  qingkuai@1.0.105:
+  qingkuai@1.0.106:
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
       entities: 8.1.0
@@ -2798,14 +2798,14 @@ snapshots:
 
   util-deprecate@1.0.2: {}
 
-  vite-plugin-qingkuai@1.0.31(qingkuai@1.0.105)(vite@8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0)):
+  vite-plugin-qingkuai@1.0.31(qingkuai@1.0.106)(vite@8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0)):
     dependencies:
       '@jridgewell/sourcemap-codec': 1.5.5
       lines-and-columns: 2.0.4
       postcss: 8.5.28
       postcss-selector-parser: 7.1.6
-      qingkuai: 1.0.105
-      qingkuai-language-service: 1.0.25(qingkuai@1.0.105)
+      qingkuai: 1.0.106
+      qingkuai-language-service: 1.0.26(qingkuai@1.0.106)
       source-map-js: 1.2.1
       vite: 8.3.2(@types/node@24.13.3)(esbuild@0.28.1)(tsx@4.23.1)(yaml@2.9.0)
 
